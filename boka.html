@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Fonts: PT Serif (rubriker) & Open Sans (brödtext) -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Ikon som syns i webbläsarfliken -->
+  <link rel="icon" type="image/png" href="images/logotyp.png">
+  <link rel="stylesheet" href="boka.css">
+  <title>Bokabord</title>
+</head>
+
+<body>
+  <!--header utanför main för att den ska ligga högst upp på hemsidan-->
+  <header class="nav-meny">
+    <div class="nav-box">
+      <a href="index.html" class="logga">
+        <img src="images/logotyp.png" alt="UMAMI AMORE logotyp" class="logga-bild">
+      </a>
+      <!--navigeringsmeny för att enkelt ta sig till de andra webbsidorna-->
+      <nav>
+        <ul class="nav-lankar">
+          <li><a href="index.html">Hem</a></li>
+          <li><a href="meny.html">Meny</a></li>
+          <li><a href="boka.html" class="active">Boka Bord</a></li>
+          <li><a href="index.html#oppettider">Öppettider</a></li>
+          <li><a href="#kontakt">Kontakta Oss</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <header class="photo-behind">
+      <img src="images/Fasad.webp" alt="Bild på restaurangens utsida">
+    </header>
+    <!-- här borde det ligga onsubmit för javascript, om det skulle applicerats -->
+    <!--fomulär för bordsbokning-->
+    <form>
+      <section class="form-section">
+        <h1>Boka bord</h1>
+        <div>
+          <label for="date" class="form-label">
+            Datum
+          </label>
+          <input type="date" id="date" class="form-input" required>
+        </div>
+        <div>
+          <label for="time" class="form-label">
+            Tid
+          </label>
+          <input type="time" id="time" class="form-input" required>
+        </div>
+        <div>
+          <label for="guests" class="form-label">
+            Antal gäster
+          </label>
+          <!--select för att man ska kunna välja hur många gäster, med ett tak-->
+          <select id="guests" class="form-input" required>
+            <option value="" selected disabled>Välj antal gäster</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6+</option>
+          </select>
+        </div>
+        <div>
+          <label for="name" class="form-label">
+            För- och efternamn
+          </label>
+          <input type="text" id="name" class="form-input" required>
+        </div>
+        <div>
+          <label for="phone" class="form-label">
+            Telefonnummer
+          </label>
+          <input type="tel" id="phone" class="form-input" required>
+        </div>
+        <div>
+          <label for="email" class="form-label">
+            Mailadress
+          </label>
+          <input type="email" id="email" class="form-input" required>
+        </div>
+      </section>
+      <div>
+        <button type="submit" class="form-btn">
+          Bekräfta bokning
+        </button>
+      </div>
+    </form>
+  </main>
+  <!-- Footer -->
+  <footer class="footer" id="kontakt">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h2>Kontakt</h2>
+        <p>Vi ses på UMAMI AMORE.</p>
+        <p>E-post: kontakt@umamiamore.se</p>
+        <p>Telefon: 08-324 76 58</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Adress</h2>
+        <p>Biblioteksgatan 11</p>
+        <p>111 46 Stockholm</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>Följ oss</h2>
+        <ul class="social-links">
+          <li><a href="https://www.instagram.com/umami_amore?evlk=MXJzZzk1aGkwZXR2Zg==" target="_blank">Instagram –
+              @umami_amore</a></li>
+          <li><a
+              href="https://m.facebook.com/profile.php?id=61596940426173&amp;name=xhp_nt__fblite__profile__tab_bar&amp;profile_tab_item_selected=photos"
+              target="_blank">Facebook – @umamiamore</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

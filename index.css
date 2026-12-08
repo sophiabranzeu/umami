@@ -1,0 +1,325 @@
+/* =====================================================
+   UMAMI AMORE – startsida.css
+   Färger står som variabler så att vi kan återanvända dem enkelt i resten av CSS koden
+   ===================================================== */
+
+
+/* ===== 1. FÄRGER (variabler) ===== */
+:root {
+  --espresso: #251D1B;
+  --creme: #F2E9DC;
+  --vinrod: #752F37;
+  --vinrod-ljus: #8f3b45;   /* används när man hovrar över knappar */
+}
+
+
+/* ===== 2. GRUNDINSTÄLLNINGAR ===== */
+* {
+  box-sizing: border-box;   /* padding räknas in i bredden */
+margin: 0;
+padding: 0;
+}
+
+/* Mjuk scroll när man klickar på ankarlänkar (#kontakt, #oppettider) */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Den fasta menyn ska inte täcka rubriken man hoppar till */
+#oppettider,
+#kontakt {
+  scroll-margin-top: 120px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--espresso);
+  color: var(--creme);
+  font-family: 'Open Sans', sans-serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: 'PT Serif', serif;
+  color: var(--creme);
+  margin-top: 0;
+}
+/* Indrag vid andra stycket */
+.column > p + p{
+  text-indent: 1.0rem;
+}
+a {
+  color: var(--creme);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/*----navigeringsmeny----*/
+/* Navigeringsfältet sitter längst upp på sidan och här sätter vi bakgrundsfärgen till den mörka espressofärgen via CSS variabeln */
+.nav-meny {
+   background-color: var(--espresso);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--vinrod);
+}
+
+/* Centrerar innehållet i navbaren och använder flexbox för att lägga loggan till vänster och länkarna till höger (space-between) samt centrera allt vertikalt. Min-height ser till att navbaren alltid är minst 76px hög. */
+.nav-box {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 76px;
+}
+
+/* Gör så att loggan ligger rakt i mitten i höjdled */
+.logga {
+  display: flex;
+  align-items: center;
+}
+
+/* Sätter höjden på loggan till 60px och width: auto så att den inte blir utdragen */
+.logga-bild {
+  height: 60px;
+  width: auto;
+}
+
+/* Tar bort punkterna i listan och använder flexbox för att lägga menylänkarna bredvid varandra med 28px mellanrum */
+.nav-lankar {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+/* Stylar själva länkarna i navbaren med cremefärgad text, utan understrykning och med padding så de är lätta att klicka på. Den genomskinliga linjen längst ner gör att länkarna inte hoppar när hover effekten visas. */
+.nav-lankar a {
+  display: block;
+  color: var(--creme);
+  text-decoration: none;
+  font-size: 15px;
+  padding: 25px 4px;
+  border-bottom: 4px solid transparent;
+}
+
+/* Visar en vinröd linje under länken när man håller muspekaren över den eller när man är inne på den sidan */
+.nav-lankar > li > a:hover,
+.nav-lankar > li > a.active {
+  border-bottom: var(--vinrod) 4px solid;
+}
+
+/* ===== 3b. INTRO: text + knapp på vinröd bakgrund (under menyn) ===== */
+.intro {
+  background-color: var(--vinrod);  
+  color: var(--creme);
+  /* sidopadding håller innehållet inom 1200px, medan bakgrunden går hela vägen ut */
+  padding: 40px max(20px, calc((100% - 1200px) / 2));
+  display: flex;
+  align-items: center;       /* allt centrerat lodrätt mot varandra */
+  gap: 40px;
+}
+
+.hero-box {
+  flex: 1;                   /* texten tar all ledig plats */
+}
+
+.hero-box h1,
+.hero-box p {
+  color: var(--creme);      
+  margin-top: 0;
+}
+
+.hero-box p {
+  margin-bottom: 0;
+}
+
+.intro .btn {
+  flex-shrink: 0;            /* knappen ligger bredvid texten, till höger */
+  white-space: nowrap;
+  background-color: var(--creme);  
+  color: var(--espresso);
+}
+
+.intro .btn:hover {
+  background-color: #fff;
+}
+
+
+
+
+/* ===== 5. KNAPPAR ===== */
+.btn {
+  display: inline-block;
+  background-color: var(--vinrod);
+  color: var(--creme);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 12px 28px;
+  border: 2px solid var(--creme);
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.btn:hover {
+  background-color: var(--vinrod-ljus);
+}
+
+
+/* ===== 6. HERO-BILD ===== */
+main {
+  display: block;
+}
+
+.hero-img {
+  width: 100%;
+  height: 40vh;
+  min-height: 220px;
+  max-height: 500px;
+  object-fit: cover;         /* beskär istället för att dra ut bilden */
+  display: block;
+}
+
+
+/* ===== 7. INFO-SEKTION (Om oss + Öppettider) ===== */
+.info-section {
+  position: relative;        /* behövs för den svävande knappen */
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px 20px 70px;
+}
+
+.about {
+  flex: 2;                   /* texten får mest plats */
+}
+
+.hours {
+  flex: 1;
+}
+
+.hours h2,
+.footer h3 {
+  color: var(--creme);
+}
+
+.hours-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hours-list li {
+  display: flex;
+  justify-content: space-between;   /* dag till vänster, tid till höger */
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(242, 233, 220, 0.2);
+}
+
+
+/* ===== 8. SVÄVANDE "BOKA BORD"-KNAPP (position: absolute) ===== */
+.btn-overlap {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50%);   /* centrerad, halva knappen hänger över kanten */
+  z-index: 10;
+}
+
+
+/* ===== 9. SEKTIONER MED TVÅ KOLUMNER ===== */
+.section {
+  padding: 80px 20px 50px;           /* extra luft upptill för knappen ovanför */
+}
+
+.section-bordered {
+  border-top: 2px dashed var(--vinrod);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.two-columns {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.two-columns .column {
+  flex: 1;                   /* lika breda kolumner */
+}
+
+.two-columns img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+.section-title {
+  color: var(--creme);
+}
+
+/*----footer----*/
+/*formger footer med bakgrund, vinröd övre border och lägger innehållet mer centrerat med hjälp av padding*/
+.footer {
+  background-color: var(--espresso);
+  border-top: 3px solid var(--vinrod);
+  padding: 55px 20px 25px;
+}
+
+/*skapar lika stort mellanrum mellan de tre kolumnerna med text*/
+.footer-grid {
+  max-width: 1050px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: 35px;
+  border-bottom: 1px solid var(--creme);
+}
+
+.footer-col h3 {
+  font-size: 1.2rem;
+  margin-bottom: 14px;
+  color: var(--creme);
+}
+
+.footer-col p {
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+  color: var(--creme);
+}
+
+/*tar bort prick bredvid listade länkar*/
+.social-links {
+  list-style: none;
+}
+
+/*anger marginal under länkar*/
+.social-links li {
+  margin-bottom: 8px;
+}
+
+/*länkar - anger färg och storlek för typsnitt, border under*/
+.social-links a{
+  color: var(--creme);
+  text-decoration: none;
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--vinrod);
+  padding-bottom: 2px;
+}
+
+/*ändrar de röda linjerna under länkar till sociala medier till cremefärg när muspekaren förs över*/
+.social-links a:hover{
+  border-bottom-color: var(--creme);
+}

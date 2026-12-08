@@ -1,0 +1,236 @@
+/*root för att kunna lägga in färgerna så de kopplas och går att ändra alla platser de används samtidigt, samt enklare med namn än hex*/
+:root {
+  --vinrod: #752F37;
+  --creme: #F2E9DC;
+  --espresso: #251D1B;
+}
+
+/*box-sizing för att undvika att storlekar påverkas av margin och padding*/
+*{
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/*body med typsnitt, färg och bakgrund*/
+body{
+  background-color:var(--espresso);
+  font-family: 'open sans', sans-serif;
+  color: var(--creme);
+  line-height: 1.6;
+}
+
+/*main centrerar det centrala innehållet på hemsidan, bild och tabell*/
+main{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/*----rubrik- typsnitt, storlek och hover----*/
+h1, h2{
+  font-family: 'PT Serif', serif;
+}
+
+h1{
+  font-size: 3rem;
+}
+
+h2{
+  font-size: 1.2rem;
+}
+
+/*----navigeringsmeny----*/
+/* Navigeringsfältet sitter längst upp på sidan och här sätter vi bakgrundsfärgen till den mörka espressofärgen via CSS-variabeln */
+.nav-meny {
+  background-color: var(--espresso);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--vinrod);
+}
+
+/* Centrerar innehållet i navbaren och använder flexbox för att lägga loggan till vänster och länkarna till höger (space-between) samt centrera allt vertikalt. Min-height ser till att navbaren alltid är minst 76px hög. */
+.nav-box {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 76px;
+}
+
+/* Gör så att loggan ligger rakt i mitten i höjdled */
+.logga {
+  display: flex;
+  align-items: center;
+}
+
+/* Sätter höjden på loggan till 60px och width: auto så att den inte blir utdragen */
+.logga-bild {
+  height: 60px;
+  width: auto;
+}
+
+/* Tar bort punkterna i listan och använder flexbox för att lägga menylänkarna bredvid varandra med 28px mellanrum */
+.nav-lankar {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+/* Stylar själva länkarna i navbaren med cremefärgad text, utan understrykning och med padding så de är lätta att klicka på. Den genomskinliga linjen längst ner gör att länkarna inte hoppar när hover-effekten visas. */
+.nav-lankar a {
+  display: block;
+  color: var(--creme);
+  text-decoration: none;
+  font-size: 15px;
+  padding: 25px 4px;
+  border-bottom: 4px solid transparent;
+}
+
+/* Visar en vinröd linje under länken när man håller muspekaren över den eller när man är inne på den sidan */
+.nav-lankar > li > a:hover,
+.nav-lankar > li > a.active {
+  border-bottom: var(--vinrod) 4px solid;
+}
+
+/*----bild----*/
+/*anger bildstorlek i en behållareså den spänner sig över hela sidan och bestämmer höjd*/
+.photo-behind{
+  width: 100%;
+  max-width: 100%;
+  height: 350px; 
+}
+/*gör så bilden fyller behållaren - och inte ändras i dimensioner */
+img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*----formulär för bordbokning----*/
+form{
+  background-color: var(--espresso);
+  height: 100%;
+  top: 50%;
+  width: 40%;
+  margin-bottom: 9rem;
+}
+
+/*spänner ut divs i formuläret så de tar upp bredden av hela behållaren*/
+.form-section > div{
+  justify-content: space-between;
+  margin: 0.5rem;
+  border-bottom:var(--vinrod) 3px dotted;
+  padding-top: 1rem;
+  display: flex;
+}
+
+/*anger typsnittsstorlek för den texten som anger vad som ska fyllas i så den drar mer uppmärksamhet*/
+label{
+  font-size: 1.2rem;
+}
+
+/*gör bakgrundsfärgen för fältet som ska fyllas i lite ljusare och skapar luft med padding*/
+.form-input{
+  color: var(--creme);
+  border: none;
+  padding: 5px;
+  width: 50%;
+  background-color: #362a276e;
+}
+
+/*formger "rullgardinsmenyn" som skapas när man ska välja hur många gäster, så den passar resten av hemsidan*/
+#guests option{
+  background: var(--espresso);
+  color: var(--creme);
+  border: none;
+  padding: 5px;
+  width: 50%;
+}
+
+/*gör så det skapas en ruta runt fältet man har markerat*/
+.form-input:focus{
+  outline: dotted 3px var(--vinrod);
+}
+
+/*formger knappen unden formuläret*/
+button{
+  background-color: var(--vinrod);
+  color: var(--creme);
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+/*gör så det skapas en skugga under texten i knappen när man för muspekaren över*/
+button:hover{
+  text-shadow: 2px 2px 4px #240609;
+}
+
+button{
+  font-size: 1.2rem;
+  font-weight: 200;
+}
+
+/*----footer----*/
+/*formger footer med bakgrund, vinröd övre border och lägger innehållet mer centrerat med hjälp av padding*/
+.footer {
+  background-color: var(--espresso);
+  border-top: 3px solid var(--vinrod);
+  padding: 55px 20px 25px;
+}
+
+/*skapar lika stort mellanrum mellan de tre kolumnerna med text*/
+.footer-grid {
+  max-width: 1050px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: 35px;
+  border-bottom: 1px solid var(--creme);
+}
+
+
+
+.footer-col h2 {
+  font-size: 1.2rem;
+  margin-bottom: 14px;
+  color: var(--creme);
+}
+
+.footer-col p {
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+  color: var(--creme);
+}
+
+/*tar bort prick bredvid listade länkar*/
+.social-links {
+  list-style: none;
+}
+
+/*anger marginal under länkar*/
+.social-links li {
+  margin-bottom: 8px;
+}
+
+/*länkar - anger färg och storlek för typsnitt, border under*/
+.social-links a{
+  color: var(--creme);
+  text-decoration: none;
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--vinrod);
+  padding-bottom: 2px;
+}
+
+/*ändrar de röda linjerna under länkar till sociala medier till cremefärg när muspekaren förs över*/
+.social-links a:hover{
+  border-bottom-color: var(--creme);
+}

@@ -1,0 +1,266 @@
+/* Här sparas färgerna som variabler så att vi kan återanvända dem enkelt snare i resten av CSS-koden. */
+:root {
+  --vinrod: #752F37;
+  --creme: #F2E9DC;
+  --espresso: #251D1B;
+}
+
+/* Stjärnan (*) gäller alla element på sidan. Vi nollställer margin och padding, och box-sizing: border-box gör så att padding och ramar räknas in i elementets bredd */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Open Sans används som standardtypsnitt för brödtexten på webbplatsen efter kundernas önskemål */
+body {
+  font-family: "Open Sans", sans-serif;
+  line-height: 1.6;
+  color: var(--creme);
+  background-color: var(--espresso);
+}
+
+/* Kommatecknet gör att samma styling gäller för alla tre rubriker (h1, h2 och h3), så alla får typsnittet PT Serif, normal tjocklek och cremefärg */
+h1, h2, h3 {
+  font-family: "PT Serif", serif;
+  font-weight: 400;
+  color: var(--creme);
+}
+
+/* Navigeringsfältet sitter längst upp på sidan och här sätter vi bakgrundsfärgen till den mörka espressofärgen via CSS-variabeln */
+.nav-meny {
+   background-color: var(--espresso);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--vinrod);
+}
+
+/* Centrerar innehållet i navbaren och använder flexbox för att lägga loggan till vänster och länkarna till höger (space-between) samt centrera allt vertikalt. Min-height ser till att navbaren alltid är minst 76px hög. */
+.nav-box {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 76px;
+}
+
+/* Gör så att loggan ligger rakt i mitten i höjdled */
+.logga {
+  display: flex;
+  align-items: center;
+}
+
+/* Sätter höjden på loggan till 60px och width: auto så att den inte blir utdragen */
+.logga-bild {
+  height: 60px;
+  width: auto;
+}
+
+/* Tar bort punkterna i listan och använder flexbox för att lägga menylänkarna bredvid varandra med 28px mellanrum */
+.nav-lankar {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+/* Stylar själva länkarna i navbaren med cremefärgad text, utan understrykning och med padding så de är lätta att klicka på. Den genomskinliga linjen längst ner gör att länkarna inte hoppar när hover-effekten visas. */
+.nav-lankar a {
+  display: block;
+  color: var(--creme);
+  text-decoration: none;
+  font-size: 15px;
+  padding: 25px 4px;
+  border-bottom: 4px solid transparent;
+}
+
+/* Visar en vinröd linje under länken när man håller muspekaren över den eller när man är inne på den sidan */
+.nav-lankar a:hover,
+.nav-lankar a.aktiv {
+  border-bottom: var(--vinrod) 4px solid;
+}
+
+/*----sidrubrik meny----*/
+/* Styr toppsektionen på menysidan, centrerar texten och lägger till luft runt rubriken */
+.sid-rubrik {
+  background-color: var(--espresso);
+  text-align: center;
+  padding: 55px 20px 45px;
+}
+
+/* Gör huvudrubriken "Vår Meny" större och ger lite mellanrum ner till brödtexten under */
+.sid-rubrik h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+/* Begränsar bredden på introtexten till 680px och centrerar den så den blir lättare att läsa */
+.sid-rubrik p {
+  font-size: 16px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/*----sektioner och kolumner----*/
+/* Ger varje sektion på sidan ordentligt med luft uppåt, nedåt och på sidorna */
+.sektion {
+  padding: 70px 20px;
+}
+
+/* Håller innehållet i varje sektion inom max 1050px bredd och centrerar det på sidan */
+.innehall {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* Sätter textstorleken på rubrikerna för varje menysektion och ger 20px avstånd neråt */
+.sektion-rubrik {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+/* Centrerar rubriken i mitten av sidan (används till exempel för Dryckesmeny) och ger luft under */
+.rubrik-centrerad {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+/* Lägger bild och text bredvid varandra i två kolumner med 45px mellanrum och centrerar dem i höjdled */
+.tva-kolumner {
+  display: flex;
+  gap: 45px;
+  align-items: center;
+}
+
+/* Gör så att båda kolumnerna får lika stor bredd */
+.kolumn {
+  flex: 1;
+}
+
+/* Ger lite mellanrum under textstycken inuti en kolumn */
+.kolumn p {
+  margin-bottom: 16px;
+}
+
+/* Gör att matbilderna fyller hela kolumnens bredd med samma höjd (360px). Object-fit: cover gör att bilderna beskärs snyggt istället för att bli utdragna. */
+.kolumn img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+}
+
+/*----menysida----*/
+/* Gör den lilla beskrivningen under varje menykategori kursiv och lägger till avstånd ner till rätterna */
+.meny-underrubrik {
+  font-style: italic;
+  margin-bottom: 18px;
+}
+
+/* Ger extra avstånd ovanför varje dryckeskategori så att man kan se att det blev uppdelade */
+.dryck-kategori {
+  margin-top: 36px;
+}
+
+/* Sätter storleken på underrubrikerna i dryckesmenyn för varje dricka */
+.dryck-rubrik {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+/* Ger space över och under varje maträtt/dryck och lägger till en vinröd linje som skiljer rätterna åt */
+.meny-ratt {
+  padding: 16px 0;
+  border-bottom: 3px solid var(--vinrod);
+}
+
+/* Använder flexbox för att lägga rättens namn till vänster och priset till höger på samma rad */
+.ratt-rad {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+/* Sätter textstorleken på namnet för varje maträtt och dryck */
+.meny-ratt h3 {
+  font-size: 20px;
+}
+
+/* Gör priset lite tjockare / bold och margin-left: 16px lägger till mellanrum till vänster så det inte krockar med rättens namn */
+.pris {
+  color: var(--creme);
+  font-size: 16px;
+  font-weight: 600;
+  margin-left: 16px;
+}
+
+/* Sätter en mindre textstorlek för beskrivningen av varje rätt och tar bort extra marginal längst ner */
+.meny-ratt p {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+/* Gör dryckesmenyn smalare (max 720px) och centrerar den på sidan eftersom den inte har någon bild bredvid sig */
+.dryck-box {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/*----sidfot----*/
+/* Sidfoten längst ner på sidan får den mörka espressofärgen som bakgrund och space runt innehållet */
+.sidfot {
+  background-color: var(--espresso);
+  padding: 50px 20px 25px;
+}
+
+/* Centrerar innehållet i footern och använder flexbox för att lägga kolumnerna bredvid varandra med 40px mellanrum */
+.sidfot-rad {
+  max-width: 1050px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: 35px;
+}
+
+/* Gör så att alla kolumner i footern får lika stor bredd */
+.sidfot-kolumn {
+  flex: 1;
+}
+
+/* Sätter storleken på rubrikerna i footern och ger lite mellanrum ner till texten */
+.sidfot-kolumn h3 {
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+/* Gör texten i footern lite mindre (14px) och ger 8px mellanrum mellan raderna */
+.sidfot-kolumn p {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+/* Tar bort punkterna i listan med sociala medier */
+.sociala-lankar {
+  list-style: none;
+}
+
+/* Ger lite mellanrum under varje länk i listan */
+.sociala-lankar li {
+  margin-bottom: 8px;
+}
+
+/* Stylar länkarna till sociala medier med cremefärg, 14px storlek och utan understrykning */
+.sociala-lankar a {
+  color: var(--creme);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* Gör så att länkarna i footern blir vinröda när man håller muspekaren över dem */
+.sociala-lankar a:hover {
+  color: var(--vinrod);
+}

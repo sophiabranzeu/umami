@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMAMI AMORE – Hem</title>
+    <!-- Ikon som syns i webbläsarfliken -->
+    <link rel="icon" type="image/png" href="images/logotyp.png">
+    <!-- Google Fonts: PT Serif (rubriker) & Open Sans (brödtext) -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=PT+Serif:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- koppla html filen till CSS filen -->
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <!-- Navigationsmenyn längst upp på sidan med loggaoch länkar till de olika sidorna -->
+    <header class="nav-meny">
+        <div class="nav-box">
+            <a href="index.html" class="logga">
+                <img src="images/logotyp.png" alt="UMAMI AMORE logotyp" class="logga-bild">
+            </a>
+            <nav>
+                <ul class="nav-lankar">
+                    <li><a href="index.html" class="active">Hem</a></li>
+                    <!-- class="aktiv" markerar att användaren är inne på menysidan just nu -->
+                    <li><a href="meny.html">Meny</a></li>
+                    <li><a href="boka.html">Boka Bord</a></li>
+                    <li><a href="index.html#oppettider">Öppettider</a></li>
+                    <li><a href="#kontakt">Kontakta Oss</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN ==================== -->
+    <main>
+
+        <!-- textruta med huvudrubrik (h1) och Boka bord knapp bredvid -->
+        <section class="intro">
+            <div class="hero-box">
+                <h1>Där Rom möter Tokyo</h1>
+                <p>
+                    Stig in i en miljö som bjuder på både värme och karaktär. Med dämpad belysning,
+                    levande ljus och rustika stenväggar skapar vi den perfekta ramen för en minnesvärd middag.
+                </p>
+            </div>
+            <a href="boka.html" class="btn">Boka bord</a>
+        </section>
+
+        <!-- Bilden under intro -->
+        <img src="images/restaurant-interior.webp" alt="UMAMI AMORE - Restaurangen" class="hero-img">
+
+        <!-- Texten och öppettiderna under bilden -->
+        <section class="info-section">
+            <div class="about">
+                <p>
+                    UMAMI AMORE – där det italienska och japanska köket möts. Italienska smaker
+                    och råvaror kombineras med japanska mattraditioner för att skapa innovativa
+                    och passionerade matupplevelser.
+                </p>
+            </div>
+
+            <div class="hours" id="oppettider">
+                <h2>Öppettider</h2>
+                <ul class="hours-list">
+                    <li><span>Måndag</span><span>STÄNGT</span></li>
+                    <li><span>Tisdag</span><span>11 – 22</span></li>
+                    <li><span>Onsdag</span><span>11 – 22</span></li>
+                    <li><span>Torsdag</span><span>11 – 22</span></li>
+                    <li><span>Fredag</span><span>11 – 00</span></li>
+                    <li><span>Lördag</span><span>11 – 00</span></li>
+                    <li><span>Söndag</span><span>12 – 22</span></li>
+                </ul>
+            </div>
+
+            <!-- Boka bord knapp som hänger över kanten (position: absolute i CSS) -->
+            <a href="boka.html" class="btn btn-overlap">Boka bord</a>
+        </section>
+
+        <!-- När Tokyo möter Rom: text + bild i två kolumner -->
+        <section class="section section-bordered">
+            <div class="container two-columns">
+                <div class="column">
+                    <h2 class="section-title">När Tokyo möter Rom</h2>
+                    <p>
+                        Allting började med en djärv tanke: vad händer om man tar den japanska sushins
+                        hantverk och precision och låter den möta Italiens rika, själfulla matkultur?
+                        Svaret blev Umami Amore – en kulinarisk kärlekshistoria där Medelhavets värme
+                        omfamnar Fjärran Österns elegans.
+                    </p>
+                    <p>
+                        Hos oss suddas gränserna ut mellan tradition och innovation. Vi tror inte på att
+                        följa givna regler, utan på att skapa nya upplevelser. Därför byts den klassiska
+                        laxen ibland ut mot mör prosciutto, riset förvandlas till krämig saffransrisotto,
+                        och varje munsbit toppas med omsorgsfullt utvalda råvaror som soltorkade tomater,
+                        tryffel och äkta burrata.
+                    </p>
+                </div>
+
+                <div class="column">
+                    <img src="images/chef-plating.webp"
+                        alt="Kock på UMAMI AMORE som lägger upp sushi med italienska råvaror">
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <!-- ================== SLUT MAIN ================== -->
+
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer" id="kontakt">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Kontakt</h3>
+                <p>Vi ses på UMAMI AMORE.</p>
+                <p>E-post: kontakt@umamiamore.se</p>
+                <p>Telefon: 08-324 76 58</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Adress</h3>
+                <p>Biblioteksgatan 11</p>
+                <p>111 46 Stockholm</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Följ oss</h3>
+                <ul class="social-links">
+                    <li><a href="https://www.instagram.com/umami_amore?evlk=MXJzZzk1aGkwZXR2Zg=="
+                            target="_blank">Instagram – @umami_amore</a></li>
+                    <li><a href="https://m.facebook.com/profile.php?id=61596940426173&amp;name=xhp_nt__fblite__profile__tab_bar&amp;profile_tab_item_selected=photos"
+                            target="_blank">Facebook – @umamiamore</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    <!-- ================== SLUT FOOTER ================== -->
+
+</body>
+
+</html>

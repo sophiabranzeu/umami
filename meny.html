@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+  <!-- Gör så att de svenska bokstäverna (å, ä, ö) syns ordentligt -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UMAMI AMORE - Meny</title>
+  <!-- Första <link> laddar in Google Fonts (Open Sans och PT Serif), och den andra <link> länkar till style.css -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=PT+Serif:wght@400;700&display=swap"
+    rel="stylesheet">
+  <!-- Ikon som syns i webbläsarfliken -->
+  <link rel="icon" type="image/png" href="images/logotyp.png">
+  <link rel="stylesheet" href="meny.css">
+</head>
+
+<body>
+  <!-- Navigationsmenyn längst upp på sidan med logga (som länkar till startsidan) och länkar till de olika sidorna -->
+  <header class="nav-meny">
+    <div class="nav-box">
+      <a href="index.html" class="logga">
+        <img src="images/logotyp.png" alt="UMAMI AMORE logotyp" class="logga-bild">
+      </a>
+      <nav>
+        <ul class="nav-lankar">
+          <li><a href="index.html">Hem</a></li>
+          <!-- class="aktiv" markerar att användaren är inne på menysidan just nu -->
+          <li><a href="meny.html" class="aktiv">Meny</a></li>
+          <li><a href="boka.html">Boka Bord</a></li>
+          <li><a href="index.html#oppettider">Öppettider</a></li>
+          <li><a href="#kontakt">Kontakta Oss</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Huvudinnehållet på menysidan börjar här -->
+  <main>
+
+    <!-- Toppsektion med sidans huvudrubrik och en kort introduktionstext om menyn -->
+    <section class="sid-rubrik">
+      <h1>Vår Meny</h1>
+      <p>
+        Här hittar du vår fusion-sushi, makirullar, smårätter och drycker.
+        Allt lagas färskt i vårt kök.
+      </p>
+    </section>
+
+    <!-- section delar upp sidan i en egen del och id gör så att man kan länka direkt hit på sidan -->
+    <section class="sektion" id="fusion-rullar">
+      <!-- div är en slags låda som samlar ihop element så man kan styla dem med CSS. Här centrerar innehall sidan och tva-kolumner lägger de två kolumnerna bredvid varandra med flexbox -->
+      <div class="innehall tva-kolumner">
+        <div class="kolumn">
+          <!-- src visar sökvägen till bilden och alt är texten som visas om bilden inte laddas eller läses upp av skärmläsare -->
+          <img src="images/sushi-rolls.webp" alt="Italian Fusion Rolls">
+        </div>
+
+        <div class="kolumn">
+          <h2 class="sektion-rubrik">Italian Fusion Rolls (8 bitar)</h2>
+          <p class="meny-underrubrik">Vår signatur-sushi rullad i chark eller grönsaker istället för alger.</p>
+
+          <!-- Varje maträtt ligger i en div med klassen meny-ratt för att gruppera namn, pris och beskrivning tillsammans -->
+          <div class="meny-ratt">
+            <!-- ratt-rad håller ihop h3 och span så att flexbox lägger namnet till vänster och priset till höger. &amp används istället för & i HTML. -->
+            <div class="ratt-rad">
+              <h3>Prosciutto &amp; Mozzarella Roll</h3>
+              <span class="pris">185 kr</span>
+            </div>
+            <p>Lufttorkad skinka (ersätter nori-alger), krämig mozzarella, soltorkade tomater, toppad med grön pesto,
+              färsk basilika och rostade pinjenötter.</p>
+          </div>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Zucchini &amp; Pesto Roll (Vegetarisk)</h3>
+              <span class="pris">165 kr</span>
+            </div>
+            <p>Tunna skivor av zucchini, krämig ost, soltorkade tomater, kapris, toppad med pesto och färsk basilika.
+            </p>
+          </div>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Saffransrisrulle (Risotto Milano)</h3>
+              <span class="pris">195 kr</span>
+            </div>
+            <p>Saffransrisotto med kronärtskocka och krämig fyllning, omsluten av krispig pancetta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ny sektion med eget id som återanvänder samma CSS klasser (tva-kolumner och meny-ratt) så att layouten blir likadan -->
+    <section class="sektion" id="smaratter">
+      <div class="innehall tva-kolumner">
+        <div class="kolumn">
+          <img src="images/croquettes.webp" alt="Signature Bites och Arancini">
+        </div>
+
+        <div class="kolumn">
+          <h2 class="sektion-rubrik">Signature Bites &amp; Nigiri</h2>
+          <p class="meny-underrubrik">Styckpris / 2-pack - Italienska smårätter i japanskt format.</p>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Focaccia-Nigiri (2 st)</h3>
+              <span class="pris">95 kr</span>
+            </div>
+            <p>Ugnsbakad focaccia toppad med mortadella, krämig pesto och hackade pistagenötter.</p>
+          </div>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Porchetta-Gunkan (2 st)</h3>
+              <span class="pris">115 kr</span>
+            </div>
+            <p>Klassisk ugnsbakad fläskkarré (porchetta) serverad på en bädd av sushiris.</p>
+          </div>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Arancini-Bit (3 st)</h3>
+              <span class="pris">85 kr</span>
+            </div>
+            <p>Friterade sicilianska risbollar toppade med fyllig tomatsås och färsk basilika.</p>
+          </div>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Lasagnette-Rulle (2 st)</h3>
+              <span class="pris">110 kr</span>
+            </div>
+            <p>Klassisk lasagne med köttfärssås, inlindad i ett krispigt pastablad och toppad med riven parmesan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ny sektion med eget id som återanvänder samma CSS klasser (tva-kolumner och meny-ratt) så att layouten blir likadan -->
+    <section class="sektion" id="kombo-boxar">
+      <div class="innehall tva-kolumner">
+        <div class="kolumn">
+          <img src="images/assorted-appetizers.webp" alt="Kombo-Box med fusionrätter">
+        </div>
+
+        <div class="kolumn">
+          <h2 class="sektion-rubrik">Kombo-Boxar</h2>
+          <p class="meny-underrubrik">Ett bra sätt att testa flera rätter från menyn.</p>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Piccolo Box (9 bitar)</h3>
+              <span class="pris">245 kr</span>
+            </div>
+            <p>4 st Prosciutto Rolls, 2 st Focaccia-Nigiri, 3 st Arancini-bitar.</p>
+          </div>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Grande Box (14 bitar)</h3>
+              <span class="pris">365 kr</span>
+            </div>
+            <p>4 st Prosciutto Rolls, 4 st Saffransrisrullar, 2 st Porchetta-Gunkan, 2 st Lasagnette-rullar, 2 st
+              Focaccia-Nigiri.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Här används dryck-box istället för tva-kolumner eftersom dryckesmenyn ligger i en centrerad kolumn utan bild bredvid -->
+    <section class="sektion" id="dryckesmeny">
+      <div class="innehall dryck-box">
+        <div class="rubrik-centrerad">
+          <h2 class="sektion-rubrik">Dryckesmeny</h2>
+        </div>
+
+        <!-- dryck-kategori grupperar varje dryckeskategori för sig så att CSS kan lägga till space mellan dem -->
+        <div class="dryck-kategori">
+          <h3 class="dryck-rubrik">Signature Cocktails</h3>
+          <p class="meny-underrubrik">Våra egna drinkar med italienska och japanska smaker.</p>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Yuzu Spritz</h3>
+              <span class="pris">145 kr</span>
+            </div>
+            <p>En frisk variant av italiensk Aperol Spritz med japansk yuzu, prosecco och soda.</p>
+          </div>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Sakura Martini</h3>
+              <span class="pris">155 kr</span>
+            </div>
+            <p>Cocktail med gin, körsbärsblomssirap, citron och lite fläder.</p>
+          </div>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Limoncello Sour</h3>
+              <span class="pris">145 kr</span>
+            </div>
+            <p>Italiensk limoncello och japansk yuzu i en frisk och syrlig drink.</p>
+          </div>
+        </div>
+
+        <div class="dryck-kategori">
+          <h3 class="dryck-rubrik">Vin &amp; Bubbel</h3>
+          <p class="meny-underrubrik">Utvalda italienska viner.</p>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Prosecco</h3>
+              <span class="pris">105 kr/glas</span>
+            </div>
+            <p>Friskt och fruktigt mousserande vin med smak av päron och citrus.</p>
+          </div>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Pinot Grigio</h3>
+              <span class="pris">115 kr/glas</span>
+            </div>
+            <p>Friskt vitt vin med smak av gröna äpplen och citrus.</p>
+          </div>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Chianti</h3>
+              <span class="pris">125 kr/glas</span>
+            </div>
+            <p>Italienskt rött vin med smak av körsbär och kryddor.</p>
+          </div>
+        </div>
+
+        <div class="dryck-kategori">
+          <h3 class="dryck-rubrik">Öl &amp; Sake</h3>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Asahi Super Dry</h3>
+              <span class="pris">85 kr</span>
+            </div>
+            <p>Japansk ljus lager med frisk och torr smak.</p>
+          </div>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Peroni Nastro Azzurro</h3>
+              <span class="pris">85 kr</span>
+            </div>
+            <p>Italiensk ljus lager med balanserad beska.</p>
+          </div>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Japansk sake</h3>
+              <span class="pris">95 kr/glas</span>
+            </div>
+            <p>Traditionellt japanskt risvin med mjuk och rund smak.</p>
+          </div>
+        </div>
+
+        <div class="dryck-kategori">
+          <h3 class="dryck-rubrik">Alkoholfritt</h3>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Yuzu Lemonade</h3>
+              <span class="pris">65 kr</span>
+            </div>
+            <p>Frisk lemonad med japansk yuzu, citron och soda.</p>
+          </div>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Italiensk läsk</h3>
+              <span class="pris">45 kr</span>
+            </div>
+            <p>San Pellegrino Limonata eller Aranciata.</p>
+          </div>
+
+          <div class="meny-ratt">
+            <div class="ratt-rad">
+              <h3>Mineralvatten</h3>
+              <span class="pris">35 kr</span>
+            </div>
+            <p>Naturellt eller kolsyrat.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- id="kontakt" kopplas ihop med länken #kontakt i navbaren så man hoppar hit när man klickar på Kontakta Oss -->
+  <footer class="sidfot" id="kontakt">
+    <div class="sidfot-rad">
+      <div class="sidfot-kolumn">
+        <h3>Kontakt</h3>
+        <p>Vi ses på UMAMI AMORE.</p>
+        <p>E-post: kontakt@umamiamore.se</p>
+        <p>Telefon: 08-324 76 58</p>
+      </div>
+
+      <div class="sidfot-kolumn">
+        <h3>Adress</h3>
+        <p>Biblioteksgatan 11</p>
+        <p>111 46 Stockholm</p>
+      </div>
+
+      <div class="sidfot-kolumn">
+        <h3>Följ oss</h3>
+        <ul class="sociala-lankar">
+          <li><a href="https://www.instagram.com/umami_amore?evlk=MXJzZzk1aGkwZXR2Zg==">Instagram - @umami_amore</a>
+          </li>
+          <li><a
+              href="https://m.facebook.com/profile.php?id=61596940426173&amp;name=xhp_nt__fblite__profile__tab_bar&amp;profile_tab_item_selected=photos">Facebook
+              - UMAMI AMORE</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
